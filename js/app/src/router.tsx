@@ -81,6 +81,7 @@ import KeyManager from "components/settings/key-manager";
 import HomeScreen from "./screens/home";
 
 import { useUrl } from "@streamplace/components";
+import { BackupSettings } from "components/settings/backup-settings";
 import PdsHostSelectorModal from "components/login/pds-host-selector-modal";
 import { BrandingAdmin } from "components/settings/branding-admin";
 import { LanguagesCategorySettings } from "components/settings/languages-category-settings";
@@ -129,6 +130,7 @@ type SettingsStackParamList = {
   StreamingCategory: undefined;
   WebhooksSettings: undefined;
   RecommendationsSettings: undefined;
+  BackupSettings: undefined;
   PrivacyCategory: undefined;
   DanmuCategory: undefined;
   AdvancedCategory: undefined;
@@ -187,6 +189,7 @@ const linking: LinkingOptions<ReactNavigation.RootParamList> = {
           AccountCategory: "settings/account",
           StreamingCategory: "settings/streaming",
           WebhooksSettings: "settings/streaming/webhooks",
+          BackupSettings: "settings/streaming/backup",
           RecommendationsSettings: "settings/streaming/recommendations",
           PrivacyCategory: "settings/privacy",
           DanmuCategory: "settings/danmu",
@@ -924,19 +927,6 @@ const SettingsStack = () => {
         name="KeyManagement"
         component={KeyManager}
         options={{ headerTitle: "Key Manager", title: "Key Manager" }}
-      />
-      <Stack.Screen
-        name="MultistreamCategory"
-        component={MultistreamManager}
-        options={{ headerTitle: "Multistream", title: "Multistream" }}
-      />
-      <Drawer.Screen
-        name="BrandingAdmin"
-        component={BrandingAdmin}
-        options={{
-          drawerLabel: () => <Text variant="h5">Branding Admin</Text>,
-          drawerItemStyle: { display: "none" },
-        }}
       />
     </Stack.Navigator>
   );
