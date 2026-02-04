@@ -25,6 +25,7 @@ interface Facet {
 
 import { useLivestreamStore } from "../../livestream-store";
 import { Text } from "../ui/text";
+import { CensoredText } from "./censored-text";
 
 const getRgbColor = (color?: { red: number; green: number; blue: number }) =>
   color ? `rgb(${color.red}, ${color.green}, ${color.blue})` : colors.gray[500];
@@ -67,6 +68,12 @@ const segmentedObject = (
           {obj.text}
         </Text>
       );
+    } else if (ftr.$type === "place.stream.richtext.defs#censor") {
+      return (
+        <View>
+          <CensoredText text={obj.text} />
+        </View>
+      );
     } else {
       // render as normal text if we don't recognize the facet type
       return <Text key={`unknown-facet-${index}`}>{obj.text}</Text>;
@@ -91,6 +98,7 @@ export const RichTextMessage = ({
 
   return segs.map((seg, i) => segmentedObject(seg, i, userCache));
 };
+
 export const RenderChatMessage = memo(
   function RenderChatMessage({
     item,
@@ -147,7 +155,10 @@ export const RenderChatMessage = memo(
                   fontStyle: "italic",
                 }}
               >
-                {replyTo.record.text}
+                <RichTextMessage
+                  text={replyTo.record.text}
+                  facets={replyTo.record.facets || []}
+                />
               </Text>
             </Text>
           </View>
