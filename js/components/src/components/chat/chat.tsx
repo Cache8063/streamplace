@@ -1,12 +1,5 @@
 import { ChevronDown, Ellipsis, Reply } from "lucide-react-native";
-import {
-  ComponentProps,
-  memo,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { ComponentProps, memo, useEffect, useRef, useState } from "react";
 import { Keyboard, Platform, Pressable } from "react-native";
 import { FlatList } from "react-native-gesture-handler";
 import Swipeable, {
@@ -25,7 +18,6 @@ import {
   SystemMessageType,
   Text,
   useChat,
-  useLivestreamStore,
   usePlayerStore,
   useSetReplyToMessage,
   useTheme,
@@ -260,38 +252,8 @@ export function Chat({
 }) {
   const { theme } = useTheme();
   const chat = useChat();
-  const chatFilters = useLivestreamStore((x) => x.chatFilters);
   const [isScrolledUp, setIsScrolledUp] = useState(false);
   const flatListRef = useRef<FlatList>(null);
-
-  // Filter chat messages based on active filters
-  const filteredChat = useMemo(() => {
-    if (!chat || chatFilters.size === 0) return chat;
-
-    return chat.filter((message) => {
-      // Don't filter system messages
-      if (message.author.did === "did:sys:system") return true;
-
-      // Check if message has censor facets
-      const facets = message.record.facets;
-      if (!facets || facets.length === 0) return true;
-
-      // Check if any facet is a censor facet with filtered categories
-      const hasCensoredContent = facets.some((facet) => {
-        return facet.features.some((feature: any) => {
-          if (feature.$type === "place.stream.richtext.defs#censor") {
-            const categories = feature.categories || [];
-            return categories.some((cat: string) =>
-              chatFilters.has(cat as any),
-            );
-          }
-          return false;
-        });
-      });
-
-      return !hasCensoredContent;
-    });
-  }, [chat, chatFilters]);
 
   // Animation for scroll-to-bottom button
   const buttonOpacity = useSharedValue(0);
@@ -299,7 +261,7 @@ export function Chat({
 
   useEffect(() => {
     buttonOpacity.value = withTiming(isScrolledUp ? 1 : 0, { duration: 200 });
-    buttonTranslateY.value = withTiming(isScrolledUp ? 0 : 20, {
+    buttonTranslateY.value = withTiming(isScrolledUp ? 0 : 50, {
       duration: 200,
     });
   }, [isScrolledUp]);
@@ -354,7 +316,7 @@ export function Chat({
           flex.shrink[1],
           { minWidth: 0, maxWidth: "100%" },
         ]}
-        data={filteredChat.slice(0, shownMessages)}
+        data={chat.slice(0, shownMessages)}
         inverted={true}
         keyExtractor={keyExtractor}
         renderItem={({ item, index }) => <ChatLine item={item} />}
@@ -383,7 +345,7 @@ export function Chat({
           onPress={scrollToBottom}
           style={[
             {
-              pointerEvents: "auto",
+              pointerEvents: isScrolledUp ? "auto" : "none",
               backgroundColor: theme.colors.primary,
               opacity: 0.9,
               borderRadius: 20,
