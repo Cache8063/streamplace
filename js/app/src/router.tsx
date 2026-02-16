@@ -81,11 +81,9 @@ import KeyManager from "components/settings/key-manager";
 import HomeScreen from "./screens/home";
 
 import { useUrl } from "@streamplace/components";
-import { BackupSettings } from "components/settings/backup-settings";
 import PdsHostSelectorModal from "components/login/pds-host-selector-modal";
-import { BrandingAdmin } from "components/settings/branding-admin";
+import { BackupSettings } from "components/settings/backup-settings";
 import { LanguagesCategorySettings } from "components/settings/languages-category-settings";
-import MultistreamManager from "components/settings/multistream-manager";
 import RecommendationsManager from "components/settings/recommendations-manager";
 import Constants from "expo-constants";
 import { useBlueskyNotifications } from "hooks/useBlueskyNotifications";
@@ -894,6 +892,11 @@ const SettingsStack = () => {
         name="WebhooksSettings"
         component={WebhookManager}
         options={{ headerTitle: "Webhooks", title: "Webhooks" }}
+      />
+      <Stack.Screen
+        name="BackupSettings"
+        component={BackupSettings}
+        options={{ headerTitle: "Backups", title: "Backups" }}
       />
       <Stack.Screen
         name="RecommendationsSettings"
