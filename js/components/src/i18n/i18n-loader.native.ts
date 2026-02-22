@@ -15,6 +15,8 @@ import ptBRChat from "../../public/locales/pt-BR/chat.json";
 import ptBRCommon from "../../public/locales/pt-BR/common.json";
 import ptBRSettings from "../../public/locales/pt-BR/settings.json";
 import zhHantChat from "../../public/locales/zh-Hant/chat.json";
+import zhHansCommon from "../../public/locales/zh-Hans/common.json";
+import zhHansSettings from "../../public/locales/zh-Hans/settings.json";
 import zhHantCommon from "../../public/locales/zh-Hant/common.json";
 import zhHantSettings from "../../public/locales/zh-Hant/settings.json";
 
@@ -29,6 +31,8 @@ const translationMap: Record<string, any> = {
   "es-ES/common": esESCommon,
   "es-ES/settings": esESSettings,
   "zh-Hant/chat": zhHantChat,
+  "zh-Hans/common": zhHansCommon,
+  "zh-Hans/settings": zhHansSettings,
   "zh-Hant/common": zhHantCommon,
   "zh-Hant/settings": zhHantSettings,
   "fr-FR/chat": frFRChat,
