@@ -36,6 +36,8 @@ func main() {
 		streamplace.ModerationPermission{},
 		streamplace.LiveTeleport{},
 		streamplace.LiveRecommendations{},
+		streamplace.EmojiPack{},
+		streamplace.EmojiPack_EmojiDef{},
 	); err != nil {
 		panic(err)
 	}
