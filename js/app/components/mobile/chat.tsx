@@ -21,6 +21,7 @@ import Animated, {
 
 import { useNavigation, useNavigationState } from "@react-navigation/native";
 import { usePDSAgent } from "@streamplace/components/src/streamplace-store/xrpc";
+import { renderChatInput } from "components/chat-input";
 import { EmojiPicker } from "components/emoji-picker/emoji-picker";
 import { DAN_PACK } from "components/emoji-picker/presets";
 import { ArrowRight } from "lucide-react-native";
@@ -179,6 +180,7 @@ function ChatPanel() {
           <ChatBox
             emojiData={emojiData}
             chatBoxStyle={{ borderRadius: borderRadius.xl }}
+            emojiPacks={[DAN_PACK]}
             emojiPicker={(isOpen, onClose, onSelect) => (
               <EmojiPicker
                 isOpen={isOpen}
@@ -187,6 +189,7 @@ function ChatPanel() {
                 emojiPacks={[DAN_PACK]}
               />
             )}
+            renderInput={renderChatInput}
           />
         ) : !agent ? (
           <View
