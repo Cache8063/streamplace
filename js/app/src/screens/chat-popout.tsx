@@ -7,6 +7,7 @@ import {
   zero,
 } from "@streamplace/components";
 import { EmojiPicker } from "components/emoji-picker/emoji-picker";
+import { DAN_PACK } from "components/emoji-picker/presets";
 import { useEffect } from "react";
 import { View } from "react-native";
 import { useUserProfile } from "store/hooks";
@@ -53,7 +54,7 @@ export function PopoutChatInner({ user }: { user: string }) {
                 isOpen={isOpen}
                 onClose={onClose}
                 onSelect={onSelect}
-                customEmoji={[]}
+                emojiPacks={[DAN_PACK]}
               />
             )}
           />
