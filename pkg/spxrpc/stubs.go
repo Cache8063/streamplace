@@ -284,6 +284,7 @@ func (s *Server) RegisterHandlersPlaceStream(e *echo.Echo) error {
 	e.GET("/xrpc/place.stream.branding.getBranding", s.HandlePlaceStreamBrandingGetBranding)
 	e.POST("/xrpc/place.stream.branding.updateBlob", s.HandlePlaceStreamBrandingUpdateBlob)
 	e.GET("/xrpc/place.stream.broadcast.getBroadcaster", s.HandlePlaceStreamBroadcastGetBroadcaster)
+	e.GET("/xrpc/place.stream.emote.getEmotePack", s.HandlePlaceStreamEmoteGetEmotePack)
 	e.GET("/xrpc/place.stream.graph.getFollowingUser", s.HandlePlaceStreamGraphGetFollowingUser)
 	e.POST("/xrpc/place.stream.live.denyTeleport", s.HandlePlaceStreamLiveDenyTeleport)
 	e.GET("/xrpc/place.stream.live.getLiveUsers", s.HandlePlaceStreamLiveGetLiveUsers)
@@ -398,6 +399,20 @@ func (s *Server) HandlePlaceStreamBroadcastGetBroadcaster(c echo.Context) error 
 	var handleErr error
 	// func (s *Server) handlePlaceStreamBroadcastGetBroadcaster(ctx context.Context) (*placestream.BroadcastGetBroadcaster_Output, error)
 	out, handleErr = s.handlePlaceStreamBroadcastGetBroadcaster(ctx)
+	if handleErr != nil {
+		return handleErr
+	}
+	return c.JSON(200, out)
+}
+
+func (s *Server) HandlePlaceStreamEmoteGetEmotePack(c echo.Context) error {
+	ctx, span := otel.Tracer("server").Start(c.Request().Context(), "HandlePlaceStreamEmoteGetEmotePack")
+	defer span.End()
+	uri := c.QueryParam("uri")
+	var out *placestream.EmoteGetEmotePack_Output
+	var handleErr error
+	// func (s *Server) handlePlaceStreamEmoteGetEmotePack(ctx context.Context,uri string) (*placestream.EmoteGetEmotePack_Output, error)
+	out, handleErr = s.handlePlaceStreamEmoteGetEmotePack(ctx, uri)
 	if handleErr != nil {
 		return handleErr
 	}

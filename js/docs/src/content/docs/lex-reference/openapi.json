@@ -1731,6 +1731,44 @@
         ]
       }
     },
+    "/xrpc/place.stream.emote.getEmotePack": {
+      "get": {
+        "summary": "Get an emote pack and its items.",
+        "operationId": "place.stream.emote.getEmotePack",
+        "tags": ["place.stream.emote"],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pack": {
+                      "$ref": "#/components/schemas/place.stream.emote.defs_packView"
+                    }
+                  },
+                  "required": ["pack"]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "uri",
+            "in": "query",
+            "required": true,
+            "description": "AT-URI of the place.stream.emote.pack record.",
+            "schema": {
+              "type": "string",
+              "description": "AT-URI of the place.stream.emote.pack record.",
+              "format": "uri"
+            }
+          }
+        ]
+      }
+    },
     "/xrpc/place.stream.broadcast.getBroadcaster": {
       "get": {
         "summary": "Get information about a Streamplace broadcaster.",
@@ -3613,6 +3651,71 @@
           }
         },
         "required": ["uri", "cid"]
+      },
+      "place.stream.emote.defs_packView": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "cid": {
+            "type": "string",
+            "format": "cid"
+          },
+          "author": {
+            "$ref": "#/components/schemas/app.bsky.actor.defs_profileViewBasic"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "emotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/place.stream.emote.defs_emoteView"
+            }
+          },
+          "indexedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": ["uri", "cid", "author", "name", "emotes", "indexedAt"]
+      },
+      "place.stream.emote.defs_emoteView": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": "string",
+            "description": "AT-URI of the place.stream.emote.item record.",
+            "format": "uri"
+          },
+          "cid": {
+            "type": "string",
+            "format": "cid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Short name used to reference this emote in chat."
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Resolved URL for the emote image.",
+            "format": "uri"
+          },
+          "alt": {
+            "type": "string",
+            "description": "Alt text for the emote image."
+          },
+          "indexedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": ["uri", "cid", "name", "imageUrl", "indexedAt"]
       },
       "place.stream.branding.getBranding_brandingAsset": {
         "type": "object",
