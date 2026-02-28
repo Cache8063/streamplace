@@ -8,7 +8,7 @@ import {
 } from "@streamplace/components";
 import { renderChatInput } from "components/chat-input";
 import { EmojiPicker } from "components/emoji-picker/emoji-picker";
-import { DAN_PACK } from "components/emoji-picker/presets";
+import { useEmotePacks } from "hooks/useEmotePacks";
 import { useEffect } from "react";
 import { View } from "react-native";
 import { useUserProfile } from "store/hooks";
@@ -33,6 +33,7 @@ export function PopoutChatInner({ user }: { user: string }) {
   const setSrc = usePlayerStore((x) => x.setSrc);
   const profile = useUserProfile();
   const emojiData = useEmojiData();
+  const emotePacks = useEmotePacks();
   useEffect(() => {
     setSrc(user);
   }, [user]);
@@ -55,7 +56,7 @@ export function PopoutChatInner({ user }: { user: string }) {
                 isOpen={isOpen}
                 onClose={onClose}
                 onSelect={onSelect}
-                emojiPacks={[DAN_PACK]}
+                emojiPacks={emotePacks}
               />
             )}
             renderInput={renderChatInput}

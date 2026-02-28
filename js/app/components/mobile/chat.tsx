@@ -23,7 +23,7 @@ import { useNavigation, useNavigationState } from "@react-navigation/native";
 import { usePDSAgent } from "@streamplace/components/src/streamplace-store/xrpc";
 import { renderChatInput } from "components/chat-input";
 import { EmojiPicker } from "components/emoji-picker/emoji-picker";
-import { DAN_PACK } from "components/emoji-picker/presets";
+import { useEmotePacks } from "hooks/useEmotePacks";
 import { ArrowRight } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useStore } from "store";
@@ -153,6 +153,7 @@ function ChatPanel() {
   const navigation = useNavigation();
   const openLoginModal = useStore((state) => state.openLoginModal);
   const emojiData = useEmojiData();
+  const emotePacks = useEmotePacks();
 
   // get the deepest active route for nested navigators
   const currentRoute = useNavigationState((state) => {
@@ -180,13 +181,13 @@ function ChatPanel() {
           <ChatBox
             emojiData={emojiData}
             chatBoxStyle={{ borderRadius: borderRadius.xl }}
-            emojiPacks={[DAN_PACK]}
+            emojiPacks={emotePacks}
             emojiPicker={(isOpen, onClose, onSelect) => (
               <EmojiPicker
                 isOpen={isOpen}
                 onClose={onClose}
                 onSelect={onSelect}
-                emojiPacks={[DAN_PACK]}
+                emojiPacks={emotePacks}
               />
             )}
             renderInput={renderChatInput}

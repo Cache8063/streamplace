@@ -83,6 +83,7 @@ import HomeScreen from "./screens/home";
 import { useUrl } from "@streamplace/components";
 import PdsHostSelectorModal from "components/login/pds-host-selector-modal";
 import { BrandingAdmin } from "components/settings/branding-admin";
+import EmotePackManager from "components/settings/emote-pack-manager";
 import { LanguagesCategorySettings } from "components/settings/languages-category-settings";
 import MultistreamManager from "components/settings/multistream-manager";
 import RecommendationsManager from "components/settings/recommendations-manager";
@@ -137,6 +138,7 @@ type SettingsStackParamList = {
   KeyManagement: undefined;
   MultistreamCategory: undefined;
   BrandingAdmin: undefined;
+  EmotePackManager: undefined;
 };
 
 type RootStackParamList = {
@@ -196,6 +198,7 @@ const linking: LinkingOptions<ReactNavigation.RootParamList> = {
           KeyManagement: "settings/streaming/key-management",
           LanguagesCategory: "settings/languages",
           BrandingAdmin: "settings/branding",
+          EmotePackManager: "settings/streaming/emotes",
         },
       },
       KeyManagement: "key-management",
@@ -941,6 +944,11 @@ const SettingsStack = () => {
           drawerLabel: () => <Text variant="h5">Branding Admin</Text>,
           drawerItemStyle: { display: "none" },
         }}
+      />
+      <Stack.Screen
+        name="EmotePackManager"
+        component={EmotePackManager}
+        options={{ headerTitle: "Emote Packs", title: "Emote Packs" }}
       />
     </Stack.Navigator>
   );
