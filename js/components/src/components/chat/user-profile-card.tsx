@@ -46,12 +46,12 @@ const BADGE_META: Record<string, BadgeMeta> = {
   },
 };
 
-interface OpenCardContextValue {
+export interface OpenCardContextValue {
   openUri: string | null;
   setOpenUri: (uri: string | null) => void;
 }
 
-const OpenCardContext = createContext<OpenCardContextValue>({
+export const OpenCardContext = createContext<OpenCardContextValue>({
   openUri: null,
   setOpenUri: () => {},
 });
